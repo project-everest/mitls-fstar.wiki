@@ -89,3 +89,7 @@ Here's what I have in my `~/.gitconfig`. Please note:
 # Branching and merging
 
 We expect that the version on `master` will always, at least, pass `tls-gen`. 
+
+# Editor
+
+Mostly, Emacs with the customizations described in https://github.com/mitls/mitls-fstar#configuring-emacs-mode; I recommend using the Cygwin package for Emacs; `emacs-w32` is a native Windows program packaged within Cygwin; `emacs-x11` uses Cygwin's X11 graphical stack. I use the latter, people have been happy with the former.
