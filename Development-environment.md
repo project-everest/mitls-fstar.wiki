@@ -1,6 +1,6 @@
 This pages lists one known working setup that the author believes to be pretty much what everyone in the team uses. Hit me (**protz**) up or edit this page if you have questions / improvements. Some of these points about Git & Windows also apply to F\*.
 
-** Table of contents **
+**Table of contents**
 - [Git, Cygwin, Windows and happiness](#git--cygwin--windows-and-happiness)
   * [Line endings](#line-endings)
   * [File permissions](#file-permissions)
