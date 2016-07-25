@@ -46,7 +46,7 @@ Solution: pick solution 2 from https://gist.github.com/k-takata/9b8d143f0f3fef5a
 ## Submodule hell
 
 You need to merge but there's a disagreement as to which revision the `.fstar` submodule should have. You can't `git add` the submodule. Here's some troubleshooting:
-- `cd .fstar && git status` should return something clean; if it doesn't, then you need to `git reset --hard HEAD` in `.fstar`, but that's strange, because editing the submodule is not recommended; you may be hitting the [file permissions)(#file-permissions) bug above, in which case you need to run `git config core.filemode false` in BOTH `mitls-fstar` and `mitls-fstar/.fstar` (or use `--global`)
+- `cd .fstar && git status` should return something clean; if it doesn't, then you need to `git reset --hard HEAD` in `.fstar`, but that's strange, because editing the submodule is not recommended; you may be hitting the [file permissions](#file-permissions) bug above, in which case you need to run `git config core.filemode false` in BOTH `mitls-fstar` and `mitls-fstar/.fstar` (or use `--global`)
 - `git add .fstar` should, in theory, solve the issue
 - `git mergetool` will ask you interactively what to do; this may turn in handy.
 
