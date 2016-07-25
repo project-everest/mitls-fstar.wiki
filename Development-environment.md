@@ -1,5 +1,16 @@
 This pages lists one known working setup that the author believes to be pretty much what everyone in the team uses. Hit me (**protz**) up or edit this page if you have questions / improvements. Some of these points about Git & Windows also apply to F\*.
 
+** Table of contents **
+- [Git, Cygwin, Windows and happiness](#git--cygwin--windows-and-happiness)
+  * [Line endings](#line-endings)
+  * [File permissions](#file-permissions)
+  * [Cygwin is slow as hell](#cygwin-is-slow-as-hell)
+  * [Submodule hell](#submodule-hell)
+  * [Some tips and tricks](#some-tips-and-tricks)
+- [General working tips](#general-working-tips)
+- [Branching and merging](#branching-and-merging)
+- [Editor](#editor)
+
 # Git, Cygwin, Windows and happiness
 
 Most of us use Cygwin, and hardly ever open a `cmd` prompt. The `git` we use is the `git` package from Cygwin. We use this: https://github.com/protz/ocaml-installer/wiki to get a working Cygwin setup and a working OCaml setup in there. Here are some classic problems you may encounter when using Git on Windows and/or Cygwin after that.
