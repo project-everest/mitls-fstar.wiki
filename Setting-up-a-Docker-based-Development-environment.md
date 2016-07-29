@@ -21,18 +21,47 @@ The first step in using Docker is to build the custom image.
 Change to the clone folder or if you just downloaded the Dockerfile switch to the folder where you have the file. 
 
     $cd mitls-fstar
-    $docker build
+    $docker build -t mitls-ubuntu . 
 
 The image should successfully build and will end with a message showing a container id. 
     
     Successfully built dc4f1a1e7831 //Sample id shown
 
-To check Docker has registered the image successfully, run the following command 
+To check Docker has registered the image successfully, run the following command (Sample id shown, your container id might vary) 
+
     $ docker images
+
+    REPOSITORY          TAG                 IMAGE ID            CREATED             SIZE
+    mitls-ubuntu        latest              dc4f1a1e7831        12 minutes ago      855.2 MB
 
 # Run Docker image 
 
+We will run the Docker image with the host folder mounted by default. This way the host folder can be used for Editing and Development and Docker for compilation.
+
+    docker run -t -i -v /Users/vkanne/mitls-dev/mitls-fstar/:/home/mitls-fstar mitls-ubuntu /bin/bash
+
+Here 
+`/Users/vkanne/mitls-dev/mitls-fstar` is my home folder 
+`/home/mitls-fstar` is the folder where this source code will be mounted 
+`mitls-ubuntu` is the name of the image we just built 
+`/bin/bash` instructs Docker to start the bash shell 
+
+You should now see a Linux command prompt with root@<some id>. Your Docker image is ready and running. 
 
 ## Run Docker image without mounting Git Repo folder
 
+Some developers might choose to clone the Git repo inside the Docker image. In such a case you can use the simpler command to run the Docker image and open a shell. 
+
+    docker run -t -i mitls-ubuntu /bin/bash
+
+
 # Compile FStar and miTLS sources
+
+Once in the bash shell from the Docker image you can run the required steps to compile fstar and mitls
+
+   $ root@3077c4233e59:~# cd /home/mitls-fstar/
+   $ root@3077c4233e59:/home/mitls-fstar# git submodule init
+   $ Submodule '.fstar' (https://github.com/FStarLang/FStar.git) registered for path '.fstar'
+   $ root@3077c4233e59:/home/mitls-fstar# git submodule update
+   $ make -C .fstar/src/ocaml-output 
+   $ make -C src/tls all-ver -k -j 2 
