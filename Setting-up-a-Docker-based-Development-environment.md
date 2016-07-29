@@ -59,9 +59,11 @@ Some developers might choose to clone the Git repo inside the Docker image. In s
 
 Once in the bash shell from the Docker image you can run the required steps to compile fstar and mitls
 
-   $ root@3077c4233e59:~# cd /home/mitls-fstar/
-   $ root@3077c4233e59:/home/mitls-fstar# git submodule init
-   $ Submodule '.fstar' (https://github.com/FStarLang/FStar.git) registered for path '.fstar'
-   $ root@3077c4233e59:/home/mitls-fstar# git submodule update
-   $ make -C .fstar/src/ocaml-output 
-   $ make -C src/tls all-ver -k -j 2 
+    $ root@3077c4233e59:~# cd /home/mitls-fstar/ 
+    $ root@3077c4233e59:/home/mitls-fstar# git submodule init  
+    $ Submodule '.fstar' (https://github.com/FStarLang/FStar.git) registered for path '.fstar'  
+    $ root@3077c4233e59:/home/mitls-fstar# git submodule update  
+    $ make -C .fstar/src/ocaml-output   
+    $ make -C src/tls all-ver -k -j 2   
+
+The Docker images should save you a good amount of time to setup and compile this project. Look out for updates in the future to support more development environments. 
