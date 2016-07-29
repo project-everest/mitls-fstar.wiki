@@ -27,6 +27,8 @@ The image should successfully build and will end with a message showing a contai
     
     Successfully built dc4f1a1e7831 //Sample id shown
 
+**You will have to build the Docker image only once**
+
 To check Docker has registered the image successfully, run the following command (Sample id shown, your container id might vary) 
 
     $ docker images
