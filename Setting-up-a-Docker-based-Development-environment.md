@@ -36,7 +36,7 @@ To check Docker has registered the image successfully, run the following command
 
 # Run Docker image 
 
-We will run the Docker image with the host folder mounted by default. This way the host folder can be used for Editing and Development and Docker for compilation.
+We will run the Docker image with the host folder mounted by default. This way the host folder can be used for Editing and Development and Docker for compilation. The host folder location might vary and will have a different syntax on Windows.
 
     docker run -t -i -v /Users/vkanne/mitls-dev/mitls-fstar/:/home/mitls-fstar mitls-ubuntu /bin/bash
 
