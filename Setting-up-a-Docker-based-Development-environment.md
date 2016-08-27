@@ -50,7 +50,7 @@ Here
 
 You should now see a Linux command prompt with root@<some id>. Your Docker image is ready and running. 
 
-Pitfalls on Windows. Be sure to activate `C:` as a shared drive in the docker settings and to add it in front of your path as `/c/Users...`. 
+*Pitfalls on Windows:* Be sure to activate `C:` as a shared drive in the docker settings and to add it in front of your path as `/c/Users...`. 
 
 ## Run Docker image without mounting Git Repo folder
 
