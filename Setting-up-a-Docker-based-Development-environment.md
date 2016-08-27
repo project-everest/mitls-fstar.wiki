@@ -38,7 +38,7 @@ To check Docker has registered the image successfully, run the following command
 
 # Run Docker image 
 
-We will run the Docker image with the host folder mounted by default. This way the host folder can be used for Editing and Development and Docker for compilation. The host folder location might vary and will have a different syntax on Windows.
+We will run the Docker image with the host folder mounted by default. This way the host folder can be used for Editing and Development and Docker for compilation. The host folder location might vary and will have a different syntax on Windows, i.e., it will include your volume name as `/c/Users...`. 
 
     docker run -t -i -v /Users/vkanne/mitls-dev/mitls-fstar/:/home/mitls-fstar mitls-ubuntu /bin/bash
 
@@ -49,6 +49,8 @@ Here
 `/bin/bash` instructs Docker to start the bash shell 
 
 You should now see a Linux command prompt with root@<some id>. Your Docker image is ready and running. 
+
+Pitfalls on Windows. Be sure to activate `C:` as a shared drive in the docker settings and to add it in front of your path as `/c/Users...`. 
 
 ## Run Docker image without mounting Git Repo folder
 
