@@ -4,7 +4,7 @@ These instructions can be used on Windows, Mac and Linux based Development boxes
 
 # Install Docker 
 
-Docker is available at [https://docker.io](https://docker.io). Download and install the Docker version suitable for your platform. See also [[Running F* from a docker image]] from the F* Wiki. 
+Docker is available at [https://docker.io](https://docker.io). Download and install the Docker version suitable for your platform. See also [Running F* from a docker image](https://github.com/FStarLang/FStar/wiki/Running-F%2A-from-a-docker-image) from the F* Wiki. 
 
 For best performance, after setup, open Docker settings and setup for as many cores possible (as supported by your machine). Also setup atleast 4-8GB of memory as default. 
 
