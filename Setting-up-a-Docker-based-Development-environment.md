@@ -14,39 +14,20 @@ To begin, clone the Git repo into a local folder on your machine.
 
     $git clone https://github.com/mitls/mitls-fstar.git 
 
-# Build Docker image 
-
-The first step in using Docker is to build the custom image. 
-
-Change to the clone folder or if you just downloaded the Dockerfile switch to the folder where you have the file. 
-
-    $cd mitls-fstar
-    $docker build -t mitls-ubuntu . 
-
-The image should successfully build and will end with a message showing a container id. 
-    
-    Successfully built dc4f1a1e7831 //Sample id shown
-
-**You will have to build the Docker image only once**
-
-To check Docker has registered the image successfully, run the following command (Sample id shown, your container id might vary) 
-
-    $ docker images
-
-    REPOSITORY          TAG                 IMAGE ID            CREATED             SIZE
-    mitls-ubuntu        latest              dc4f1a1e7831        12 minutes ago      855.2 MB
-
 # Run Docker image 
 
 We will run the Docker image with the host folder mounted by default. This way the host folder can be used for Editing and Development and Docker for compilation. The host folder location might vary and will have a different syntax on Windows, i.e., it will include your volume name as `/c/Users...`. 
 
-    docker run -t -i -v /Users/vkanne/mitls-dev/mitls-fstar/:/home/mitls-fstar mitls-ubuntu /bin/bash
+    docker run -t -i -v /Users/vkanne/mitls-dev/mitls-fstar/:/home/mitls-fstar --name mitls fstarlang/fstar /bin/bash
 
 Here 
-`/Users/vkanne/mitls-dev/mitls-fstar` is my home folder 
-`/home/mitls-fstar` is the folder where this source code will be mounted 
-`mitls-ubuntu` is the name of the image we just built 
-`/bin/bash` instructs Docker to start the bash shell 
+* `/Users/vkanne/mitls-dev/mitls-fstar` is my home folder 
+* `/home/mitls-fstar` is the folder where this source code will be mounted
+* `mitls` is the name of the new docker container. You can use this name to attach to the container anytime. 
+* `fstarlang/fstar` is the name of the image that is stored in Docker repository 
+* `/bin/bash` instructs Docker to start the bash shell 
+
+Note: There are variants of Docker images stored in Docker repository. Fstarlang/fstar is the base version. We also have a Fstarlang/fstar-emacs that can help you enable Emacs. Check out Docker instructions at https://github.com/FStarLang/FStar/wiki/Running-F%2A-from-a-docker-image
 
 You should now see a Linux command prompt with root@<some id>. Your Docker image is ready and running. 
 
@@ -56,18 +37,18 @@ You should now see a Linux command prompt with root@<some id>. Your Docker image
 
 Some developers might choose to clone the Git repo inside the Docker image. In such a case you can use the simpler command to run the Docker image and open a shell. 
 
-    docker run -t -i mitls-ubuntu /bin/bash
+    docker run -t -i fstarlang/fstar /bin/bash
 
 
 # Compile FStar and miTLS sources
 
 Once in the bash shell from the Docker image you can run the required steps to compile fstar and mitls
 
-    root@3077c4233e59:~# cd /home/mitls-fstar/ 
-    root@3077c4233e59:/home/mitls-fstar# git submodule init  
+    Fstar@3077c4233e59:~# cd /home/mitls-fstar/ 
+    Fstar@3077c4233e59:/home/mitls-fstar# git submodule init  
     Submodule '.fstar' (https://github.com/FStarLang/FStar.git) registered for path '.fstar'  
-    root@3077c4233e59:/home/mitls-fstar# git submodule update  
-    root@3077c4233e59:/home/mitls-fstar#  make -C .fstar/src/ocaml-output   
-    root@3077c4233e59:/home/mitls-fstar#  make -C src/tls all-ver -k -j 2   
+    Fstar@3077c4233e59:/home/mitls-fstar# git submodule update  
+    Fstar@3077c4233e59:/home/mitls-fstar#  make -C .fstar/src/ocaml-output   
+    Fstar@3077c4233e59:/home/mitls-fstar#  make -C src/tls all-ver -k -j 2   
 
 The Docker images should save you a good amount of time to setup and compile this project. Look out for updates in the future to support more development environments. 
