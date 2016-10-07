@@ -48,15 +48,15 @@ to make sure we can extract code and only dump the ideal case; either:
 fournet [11:43 AM]  
 @taramana, @adl @karthik @jk @santiago: @protz and I discussed how to represent immutable sequences of UInt8.t (and probably other machine integers) in F*, an important step to reconcile crypto and mitls. Some requirements:
 - replace bytes in miTLS 
- -- be coded/verified mostly in F*. For now this is a lot of unverified ocaml-specific code
- -- provide at least their functionality; possibly with a major rewriting of miTLS once we figure out what the best API is.
+ * be coded/verified mostly in F*. For now this is a lot of unverified ocaml-specific code
+ * provide at least their functionality; possibly with a major rewriting of miTLS once we figure out what the best API is.
 - replace seq UInt8.t in low-level/crypto
- -- with a more efficient implementation (not just for specs)
- -- with the same lemmas etc, ideally the same interface as seqs coded as lists.  
+ * with a more efficient implementation (not just for specs)
+ * with the same lemmas etc, ideally the same interface as seqs coded as lists.  
 - be compatible with low*: 
- -- allocate flat arrays, not lists
- -- take advantage of pointer arithmetic for splitting buffers, at least with Kremlin. (We may keep something like for buffers in ocaml.)
- -- be refcounting-friendly (is it compatible with a value semantics in the front-end?) 
- -- be stack-allocable (tough, possibly only as a kremlin optimization).
- -- provide conversions between mutable buffers and immutable array values. Possibly by using a frame to prepare a buffer, then turning it into a value in a variation of pop_frame.   
+ * allocate flat arrays, not lists
+ * take advantage of pointer arithmetic for splitting buffers, at least with Kremlin. (We may keep something like for buffers in ocaml.)
+ * be refcounting-friendly (is it compatible with a value semantics in the front-end?) 
+ * be stack-allocable (tough, possibly only as a kremlin optimization).
+ * provide conversions between mutable buffers and immutable array values. Possibly by using a frame to prepare a buffer, then turning it into a value in a variation of pop_frame.   
 For now the ocaml implementation uses lists of strings (to defer concatenations), but I am not sure it is a good idea for low*. But we could use it for experiments, if it is a easy hack, implementing both the lists and strings of ocaml as leaky mallocs in kremlin. (edited)
