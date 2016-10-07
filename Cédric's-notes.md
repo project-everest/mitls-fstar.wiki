@@ -33,3 +33,12 @@ Naming convention (to be implemented in both projects):
 - we have a directory "real" that contains ﻿⁠⁠⁠⁠Flag.fst﻿⁠⁠⁠⁠ setting every boolean to false ﻿⁠⁠⁠⁠inline let aes_prf = false﻿⁠⁠⁠⁠. We use ﻿⁠⁠⁠⁠--include real﻿⁠⁠⁠⁠ whenever we extract the real implementation, either in kremlin or ocaml. 
 - we could have others, although typing without revealing the flags seems good enough the (meta) game-based proof. 
 TODO: write up relationship to ﻿⁠⁠⁠⁠strong﻿⁠⁠⁠⁠ booleans. Roughly, they are a way to document and aggregate crypto assumptions in the development. 
+
+---
+
+
+protz [3:40 PM]  
+to make sure we can extract code and only dump the ideal case; either:
+- write ﻿⁠⁠⁠⁠if ideal && authId i then﻿⁠⁠⁠⁠ everywhere; manual inspection of ﻿⁠⁠⁠⁠normalize.fs﻿⁠⁠⁠⁠ revealed that boolean operators are indeed normalized (line 485 and after); or,
+- ﻿⁠⁠⁠⁠assume val authId': id -> bool﻿⁠⁠⁠⁠ followed by ﻿⁠⁠⁠⁠inline let authId = ideal && authId'﻿⁠⁠⁠⁠
+@fournet mentioned he'd like to have a manual ﻿⁠⁠⁠⁠normalize﻿⁠⁠⁠⁠ operator to force normalizing a given term; also, a specification of what the normalizer normalizes would be helpful (edited)
