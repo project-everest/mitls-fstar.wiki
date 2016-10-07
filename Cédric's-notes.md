@@ -28,7 +28,8 @@ The plan is then to integrate those files into HACL* and adapt it accordingly, s
 ---
 
 Naming convention (to be implemented in both projects):
-- we have a ﻿⁠⁠⁠⁠Flag.fsti﻿⁠⁠⁠⁠ with an ﻿⁠⁠⁠⁠assume val aes_prf: bool﻿⁠⁠⁠⁠ for every game-based each crypto assumption we use in the whole development
-- that file also records constraints, reflecting the order of games. For instance ﻿⁠⁠⁠⁠assume val poly1305_mac1 : b:bool { poly1305_mac1 => aes_prf }﻿⁠⁠⁠⁠ 
-- we have a directory "real" that contains ﻿⁠⁠⁠⁠Flag.fst﻿⁠⁠⁠⁠ setting all those booleans to false. 
+- we have a ﻿⁠⁠⁠⁠Flag.fsti﻿⁠⁠⁠⁠ with e.g. an ﻿⁠⁠⁠⁠assume val aes_prf: bool﻿⁠⁠⁠⁠ for every game-based each crypto assumption we use in the whole development. That file also records constraints, reflecting the order of games. For instance ﻿⁠⁠⁠⁠assume val poly1305_mac1 : b:bool { poly1305_mac1 => aes_prf }﻿⁠⁠⁠⁠.
+- we typecheck once the whole development, hence guaranteeing that every valid combination of flags yields a well-type program. This justify that, as we switch a flag in accordance to a game-based assumption, the whole program is a valid adversary for that game.   
+- we have a directory "real" that contains ﻿⁠⁠⁠⁠Flag.fst﻿⁠⁠⁠⁠ setting every boolean to false ﻿⁠⁠⁠⁠inline let aes_prf = false﻿⁠⁠⁠⁠. We use ﻿⁠⁠⁠⁠--include real﻿⁠⁠⁠⁠ whenever we extract the real implementation, either in kremlin or ocaml. 
 - we could have others, although typing without revealing the flags seems good enough the (meta) game-based proof. 
+TODO: write up relationship to ﻿⁠⁠⁠⁠strong﻿⁠⁠⁠⁠ booleans. Roughly, they are a way to document and aggregate crypto assumptions in the development. 
