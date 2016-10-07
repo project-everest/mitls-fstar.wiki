@@ -24,3 +24,11 @@ and similarly for uint32.t
 
 We'll atomically implement those changes by the end of this week, unless someone objects. 
 The plan is then to integrate those files into HACL* and adapt it accordingly, so that it can entirely replace ﻿⁠⁠⁠⁠low-level/crypto﻿⁠⁠⁠⁠. (edited)
+
+---
+
+Naming convention (to be implemented in both projects):
+- we have a ﻿⁠⁠⁠⁠Flag.fsti﻿⁠⁠⁠⁠ with an ﻿⁠⁠⁠⁠assume val aes_prf: bool﻿⁠⁠⁠⁠ for every game-based each crypto assumption we use in the whole development
+- that file also records constraints, reflecting the order of games. For instance ﻿⁠⁠⁠⁠assume val poly1305_mac1 : b:bool { poly1305_mac1 => aes_prf }﻿⁠⁠⁠⁠ 
+- we have a directory "real" that contains ﻿⁠⁠⁠⁠Flag.fst﻿⁠⁠⁠⁠ setting all those booleans to false. 
+- we could have others, although typing without revealing the flags seems good enough the (meta) game-based proof. 
