@@ -26,12 +26,12 @@ So, here's our proposed change to Crypto.Symmetric.UF1CMA.
 2. Let's index the type of a mac entry with its id
 
  
-```type log (i:id) = (j:id{j=i} * option (text * tag))```
+```type log (i:id) = (j:UInt128.t{j=snd i} * option (text * tag))```
 
   
 Notice that beyond the indexing, we actually want to change
 the representation of mac log entries to contain their
-associated id (importantly, their nonce).
+associated nonce.
 
 3. `log_cmp`, the pre-order on mac logs is essentially unchanged.
 Note, we don't have to say anything about the evolution of the
@@ -72,3 +72,21 @@ Every other mac log in the table is a reference that contains in
 the current state a pair whose first component is (id, n'), for
 some n' <> n, and hence must be separate from the particular mac
 entry that we just modified.
+
+More concretely, the following lemma is now provable in F*:
+
+```
+val lemma_mac_log_framing
+  (#i:id)
+  (nonce_1:Cipher.iv (alg i){safeId i})
+  (nonce_2:Cipher.iv (alg i){nonce_1 <> nonce_2})
+  (mac_st_1:CMA.state (i, nonce_1))
+  (mac_st_2:CMA.state (i, nonce_2){CMA.(mac_st_2.region) = CMA.(mac_st_1.region)})
+  (h0 h1:mem) : Lemma
+  (requires (m_contains (CMA.(ilog mac_st_1.log)) h0  /\ 
+             m_contains (CMA.(ilog mac_st_2.log)) h0  /\
+	     HS.modifies (Set.as_set [CMA.(mac_st_1.region)]) h0 h1 /\
+             HS.modifies_ref (CMA.(mac_st_1.region)) !{HS.as_ref (as_hsref (CMA.(ilog mac_st_1.log)))} h0 h1))
+  (ensures  (m_sel h0 (CMA.(ilog mac_st_2.log)) = m_sel h1 (CMA.(ilog mac_st_2.log))))
+let lemma_mac_log_framing #i nonce_1 nonce_2 mac_st_1 mac_st_2 h0 h1 = ()
+```
