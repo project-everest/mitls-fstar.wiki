@@ -84,9 +84,21 @@ Provides the main epoch-oriented API.
 
 5. get_key which extracts the key associated with an epoch
 
-### TLS.Handshake.Machine
+This module implements the TLS Handshake state machine. See for example recv_fragment, that advances the state machine based on the current state and parsing the received bytes as per the expected flight.
+
+The module uses TLS.Handshake.Client and TLS.Handshake.Server for client/server specific functionality at each state.
+
+The result of each (or only some?) step of the state machine is returned via the `TLS.Handshake.Receive.incoming` type.
 
 ### TLS.Handshake.Client and TLS.Handshake.Server
+
+Implement the TLS Handshake state specific functionality. The modules have interfaces, so quite easy to see the functionality they implement. The interfaces are quite small, half if we only consider 1.3.
+
+Implementing state specific functionality involves advancing transcripts, sending messages to the other side (via TLS.Handshake.Send that seems to be doing the serialization)
+
+### TLS.Handshake.Machine
+
+Provides common functionality (types, helper functions) to TLS.Handshake.Server and TLS.Handshake.Client. For example, the type state is defined here.
 
 ### TLS.Handshake.Send
 
